@@ -7,7 +7,8 @@ function NameList(){
         <div>
             
             {
-                 names.map(name => <h2 key={0}>{name}</h2>)
+                 names.map(name => {console.log("Key:" ,name); return <h2 key={name}>{name}</h2>})
+                
             }
         </div>
 

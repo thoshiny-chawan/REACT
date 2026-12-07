@@ -3,15 +3,42 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
-import UserCard from "./UserCard" ;
-import ProfileCard from "./ProfileCard";
-import State from "./State";
-import LiftingState from './LiftStateUp';
-import EventHandling from './EventHandling';
-import EventProps from './EventProps';
-import NameList from './List';
+// import UserCard from "./UserCard" ;
+// import ProfileCard from "./ProfileCard";
+// import State from "./State";
+// import LiftingState from './LiftStateUp';
+// import EventHandling from './EventHandling';
+// import EventProps from './EventProps';
+// import NameList from './List';
+import UserList from './UserList';
+import UserForm from './UserForm';
+
+import { CleanUp } from './CleanUp';
+
 
 function App(){
+  const [users, setUsers] = useState([]);
+  console.log("Users:",users);
+  console.log("isARRAY", Array.isArray(users));
+
+  function addUser(name, email){
+    const newUser={ id: Date.now(),
+      name: name,
+      email: email
+    };
+    setUsers((previousUsers)=>[...previousUsers, newUser]);
+    //setUsers({...users,newUser});
+    console.log(newUser);
+  }
+  function deleteUser(id){
+    setUsers((previousUsers)=> previousUsers.filter((user)=> user.id !== id));
+  }
+
+  function editUser(updatedUser){
+    setUsers((previousUsers)=>
+      previousUsers.map((user) => user.id === updatedUser.id ? updatedUser: user)
+    );
+  }
  
   return(
     <div >
@@ -29,7 +56,16 @@ function App(){
       {/* <LiftingState />
       <EventHandling />
       <EventProps />
-      <NameList /> */}
+      <NameList />  */}
+      <UserForm addUser ={addUser} />
+      <UserList 
+      users={users}
+      onDelete={deleteUser}
+      onEdit ={editUser}
+
+      />
+      <CleanUp />
+      
       
     </div>
   );
