@@ -14,12 +14,16 @@ import UserList from './UserList';
 import UserForm from './UserForm';
 
 import { CleanUp } from './CleanUp';
+import  Apps  from './APIInt';
+import useSearch from './useSearch'
 
 
 function App(){
   const [users, setUsers] = useState([]);
   console.log("Users:",users);
   console.log("isARRAY", Array.isArray(users));
+
+  const {searchTerm, setSearchTerm, filteredUsers } = useSearch(users);
 
   function addUser(name, email){
     const newUser={ id: Date.now(),
@@ -58,13 +62,17 @@ function App(){
       <EventProps />
       <NameList />  */}
       <UserForm addUser ={addUser} />
+      <input type ="text" placeholder ="seach users..." value={searchTerm} 
+      onChange ={(e) => setSearchTerm(e.target.value)} />
       <UserList 
-      users={users}
+      users={filteredUsers}
       onDelete={deleteUser}
       onEdit ={editUser}
 
       />
       <CleanUp />
+      
+      <Apps />
       
       
     </div>
