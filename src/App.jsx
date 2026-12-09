@@ -16,9 +16,22 @@ import UserForm from './UserForm';
 import { CleanUp } from './CleanUp';
 import  Apps  from './APIInt';
 import useSearch from './useSearch'
+import RouterApp from './ReactRouter'
+import Contact from './Contact'
+import {createBrowserRouter, createRoutesFromElements,Route, RouterProvider} 
+from "react-router-dom";
+import Home from './pages/Home'
+import AppLayout from './AppLayout'
+import UserProfile from './UserProfile'
+import DashBoard from './Dashboard'
+import Profile from './NestProfile'
+import Setting from './nestSetting'
+import { BioProvider } from './ContextAPI'
+import {ConHome} from './ContextHome'
 
 
 function App(){
+
   const [users, setUsers] = useState([]);
   console.log("Users:",users);
   console.log("isARRAY", Array.isArray(users));
@@ -43,6 +56,58 @@ function App(){
       previousUsers.map((user) => user.id === updatedUser.id ? updatedUser: user)
     );
   }
+  // const RouterApp = () =>{
+    // const router = createBrowserRouter([
+    //     {
+    //       path:"/",
+    //       element:<AppLayout />,
+    //       children:[
+    //         {
+    //         path:"/contact",
+    //         element:<Contact />,
+    //     },
+    //     {
+    //       path:"/home",
+    //       element:<Home />,
+    //     },
+    //     {
+    //       path:"/user/:id",
+    //       element:<UserProfile/>
+    //     }
+
+    //       ]
+
+    //     },
+      
+        
+    // ]);
+    // return <RouterProvider router ={router} />;
+// //  };
+
+//     const router = createBrowserRouter(
+//       createRoutesFromElements(
+   
+//           <Route path="/home" element = {<Home />} />
+
+//       )
+//     )
+//    const App = () =>{
+
+//     return <RouterProvider router ={router} />;
+//  };
+
+// const NestRoute =() =>{
+  // const nested = createBrowserRouter(
+  //   createRoutesFromElements(
+  //     <Route path="/dashboard" element={<DashBoard/>}>
+  //       <Route path="profile" element={<Profile />} />
+  //       <Route path="Setting" element={<Setting/>} />
+  //     </Route>
+  //   )
+  // )
+  // return <RouterProvider router = {nested} />;
+
+// };
  
   return(
     <div >
@@ -70,9 +135,17 @@ function App(){
       onEdit ={editUser}
 
       />
-      <CleanUp />
+      {/* <CleanUp /> */}
       
-      <Apps />
+      {/* <Apps /> */}
+      {/* <RouterApp/> */}
+      <BioProvider>
+        <ConHome/>
+      </BioProvider>
+      
+      
+      
+
       
       
     </div>
