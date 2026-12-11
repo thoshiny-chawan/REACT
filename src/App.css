@@ -23,3 +23,7 @@ form{
   margin-bottom: 25px;
   display: flex;
 }
+.delete-btn, .edit-btn{
+  color:rgb(227, 227, 230);
+  background-color: blueviolet;
+}

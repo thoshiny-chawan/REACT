@@ -18,7 +18,7 @@ import  Apps  from './APIInt';
 import useSearch from './useSearch'
 import RouterApp from './ReactRouter'
 import Contact from './Contact'
-import {createBrowserRouter, createRoutesFromElements,Route, RouterProvider} 
+import {createBrowserRouter, createRoutesFromElements,Form,Route, RouterProvider} 
 from "react-router-dom";
 import Home from './pages/Home'
 import AppLayout from './AppLayout'
@@ -28,8 +28,12 @@ import Profile from './NestProfile'
 import Setting from './nestSetting'
 import { BioProvider } from './ContextAPI'
 import {ConHome} from './ContextHome'
-
-
+import { ReactMemo } from './ReactMemo'
+import Validation from './Reactform'
+// function Button({label, disable}){
+//   return <button>{label} {disable}</button>;
+  
+// }
 function App(){
 
   const [users, setUsers] = useState([]);
@@ -108,6 +112,7 @@ function App(){
   // return <RouterProvider router = {nested} />;
 
 // };
+
  
   return(
     <div >
@@ -137,12 +142,18 @@ function App(){
       />
       {/* <CleanUp /> */}
       
-      {/* <Apps /> */}
+      <Apps />
       {/* <RouterApp/> */}
-      <BioProvider>
+      {/* <BioProvider>
         <ConHome/>
-      </BioProvider>
-      
+      </BioProvider> */}
+      {/* <Button label = "save" disable="true"/>
+      <br/> 
+      <Button label = "Cancel" disable="false"/>
+       */}
+
+       <ReactMemo/>
+       <Validation />
       
       
 

@@ -1,4 +1,5 @@
 import { useState,useEffect } from "react";
+import axios from "axios";
 
 function Apps(){
     const [users, setUsers] = useState([]);
@@ -42,14 +43,17 @@ return(
     <div className="Apps">
         <h1>user List</h1>
         {users.map((user) => (
-            <div key={user.id}>
+            <div key={user.id}>{user.name}
                 <h2>{user.name}</h2>
-                <h2>{user.email}</h2>
+                 <h2>{user.email}</h2>
+                
+
                 </div>
                 
         ))}
     </div>
 );
+
 }
 
 export default Apps;

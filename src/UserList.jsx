@@ -1,3 +1,5 @@
+import Button from "./Button";
+
 function UserList({users, onEdit,onDelete}){
     console.log("UsersList:",users);
   console.log("isARRAYList", Array.isArray(users));
@@ -11,13 +13,20 @@ function UserList({users, onEdit,onDelete}){
                     <h3>{user.name}</h3>
                     <p>{user.email}</p>
 
-                    <button onClick={() => {
+                    {/* <button onClick={() => {
                         const newName = prompt("Enter newname", user.name);
                         const newEmail = prompt("Enter Email", user.email);
                         if(newName !== null && newEmail !==- null){
-                     onEdit({...user,name: newName,email: newEmail})};}}>Edit</button>
+                     onEdit({...user,name: newName,email: newEmail})};}}>Edit</button> */}
 
-                    <button onClick ={() => onDelete(user.id)}>Delete</button>
+                     <Button text= "Edit" className="edit-btn" onClick={() => {
+                        const newName = prompt("Enter newname", user.name);
+                        const newEmail = prompt("Enter Email", user.email);
+                        if(newName !== null && newEmail !==- null){
+                     onEdit({...user,name: newName,email: newEmail})};}} />
+
+                    {/* <button onClick ={() => onDelete(user.id)}>Delete</button> */}
+                    <Button text="D" className="delete-btn" onClick={() => onDelete(user.id)} />
                 
 
             </div>
